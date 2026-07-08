@@ -1,0 +1,423 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ---------- Enums ----------
+
+enum UserRole {
+  USER
+  ADMIN
+}
+
+enum CreatorNiche {
+  FASHION
+  BEAUTY
+  FITNESS
+  FOOD
+  LIFESTYLE
+  TRAVEL
+  EDUCATION
+  BUSINESS
+  TECH
+  MUSIC
+  COMEDY
+  STUDENT_LIFE
+  UGC
+  OTHER
+}
+
+enum ContentType {
+  REEL
+  CAROUSEL
+  STATIC_POST
+  STORY
+}
+
+enum GoalType {
+  FOLLOWERS
+  ENGAGEMENT_RATE
+  AVERAGE_REEL_REACH
+  PROFILE_VISITS
+  BRAND_DEAL_READINESS
+  CONTENT_CONSISTENCY
+}
+
+enum AuditType {
+  FREE_SCAN
+  FULL_AUDIT
+}
+
+enum AuditStatus {
+  QUEUED
+  PROCESSING
+  COMPLETED
+  FAILED
+  CANCELLED
+}
+
+enum PaymentStatus {
+  PENDING
+  PAID
+  FAILED
+  REFUNDED
+  CANCELLED
+}
+
+enum SubscriptionStatus {
+  ACTIVE
+  TRIALING
+  PAST_DUE
+  CANCELLED
+  INCOMPLETE
+  NONE
+}
+
+enum StudioAssetType {
+  REEL_HOOKS
+  REEL_SCRIPT
+  SHOT_LIST
+  CAPTION
+  CAROUSEL_OUTLINE
+  STORY_IDEAS
+  THUMBNAIL_TEXT
+  VOICEOVER
+  IMAGE_PROMPT
+  VIDEO_PROMPT
+  EDITING_INSTRUCTIONS
+}
+
+// ---------- Models ----------
+
+model User {
+  id                 String             @id @default(cuid())
+  email              String             @unique
+  passwordHash       String?
+  name               String?
+  imageUrl           String?
+  role               UserRole           @default(USER)
+  stripeCustomerId   String?            @unique
+  subscriptionStatus SubscriptionStatus @default(NONE)
+  // One-off purchase credits (granted by Stripe webhook, consumed by jobs)
+  auditCredits       Int                @default(0)
+  studioCredits      Int                @default(0)
+  createdAt          DateTime           @default(now())
+  updatedAt          DateTime           @updatedAt
+
+  accounts        Account[]
+  creatorProfiles CreatorProfile[]
+  auditReports    AuditReport[]
+  payments        Payment[]
+  idempotencyKeys IdempotencyKey[]
+  usageEvents     UsageEvent[]
+  fileObjects     FileObject[]
+}
+
+// OAuth-ready account linking (Auth.js shape). Unused while only
+// credentials auth is enabled, but keeps social login a config change.
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String?
+  access_token      String?
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String?
+  session_state     String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+  @@index([userId])
+}
+
+model CreatorProfile {
+  id                    String       @id @default(cuid())
+  userId                String
+  handle                String
+  displayName           String?
+  niche                 CreatorNiche
+  nicheOther            String?
+  primaryContentType    ContentType?
+  location              String?
+  targetAudience        String?
+  brandVoice            String?
+  bio                   String?
+  profileScreenshotUrl  String?
+  currentFollowerCount  Int?
+  monetisationStatus    String?
+  primaryGoal           String?
+  weeklyContentCapacity Int?
+  competitorHandles     String[]     @default([])
+  createdAt             DateTime     @default(now())
+  updatedAt             DateTime     @updatedAt
+
+  user              User                 @relation(fields: [userId], references: [id], onDelete: Cascade)
+  metricsSnapshots  MetricsSnapshot[]
+  posts             ContentPerformance[]
+  goals             GrowthGoal[]
+  audits            AuditReport[]
+  socialConnections SocialConnection[]
+  studioAssets      StudioAsset[]
+
+  @@index([userId])
+  @@index([handle])
+}
+
+model MetricsSnapshot {
+  id               String   @id @default(cuid())
+  creatorProfileId String
+  recordedAt       DateTime @default(now())
+
+  followerCount       Int?
+  followerCount30dAgo Int?
+  followerCount90dAgo Int?
+  avgReelReach        Int?
+  avgPostReach        Int?
+  avgStoryViews       Int?
+  avgLikes            Int?
+  avgComments         Int?
+  avgShares           Int?
+  avgSaves            Int?
+  postsPerWeek        Float?
+  reelsPerWeek        Float?
+  carouselsPerWeek    Float?
+  storiesPerWeek      Float?
+  profileVisits30d    Int?
+  websiteClicks30d    Int?
+  accountsReached30d  Int?
+  accountsEngaged30d  Int?
+  rawData             Json?
+
+  creatorProfile CreatorProfile @relation(fields: [creatorProfileId], references: [id], onDelete: Cascade)
+
+  @@index([creatorProfileId, recordedAt])
+}
+
+model ContentPerformance {
+  id                     String      @id @default(cuid())
+  creatorProfileId       String
+  contentType            ContentType
+  postedAt               DateTime?
+  caption                String?
+  hook                   String?
+  topicPillar            String?
+  reach                  Int?
+  impressions            Int?
+  likes                  Int?
+  comments               Int?
+  saves                  Int?
+  shares                 Int?
+  watchTimeSeconds       Int?
+  avgViewDurationSeconds Float?
+  followerGain           Int?
+  screenshotUrl          String?
+  permalink              String?
+  isTopPerformer         Boolean     @default(false)
+  isBottomPerformer      Boolean     @default(false)
+  rawData                Json?
+  createdAt              DateTime    @default(now())
+  updatedAt              DateTime    @updatedAt
+
+  creatorProfile CreatorProfile @relation(fields: [creatorProfileId], references: [id], onDelete: Cascade)
+
+  @@index([creatorProfileId])
+  @@index([contentType])
+  @@index([postedAt])
+}
+
+model GrowthGoal {
+  id               String    @id @default(cuid())
+  creatorProfileId String
+  goalType         GoalType
+  currentValue     Float
+  targetValue      Float
+  targetDate       DateTime?
+  priority         Int       @default(1)
+  weeklyCapacity   Int?
+  preferredFormats String[]  @default([])
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+
+  creatorProfile CreatorProfile @relation(fields: [creatorProfileId], references: [id], onDelete: Cascade)
+  audits         AuditReport[]
+
+  @@index([creatorProfileId])
+}
+
+model AuditReport {
+  id               String      @id @default(cuid())
+  userId           String
+  creatorProfileId String
+  growthGoalId     String?
+  auditType        AuditType   @default(FULL_AUDIT)
+  status           AuditStatus @default(QUEUED)
+  idempotencyKey   String?
+
+  overallScore               Int?
+  contentConsistencyScore    Int?
+  engagementQualityScore     Int?
+  reelsPerformanceScore      Int?
+  profileConversionScore     Int?
+  nicheClarityScore          Int?
+  monetisationReadinessScore Int?
+
+  executiveSummary   String?
+  diagnosis          String?
+  strengths          Json?
+  weaknesses         Json?
+  bottlenecks        Json?
+  contentPatterns    Json?
+  contentPillars     Json?
+  timelineProjection Json?
+  actionPlan14Days   Json?
+  contentExamples    Json?
+  aiStudioPrompts    Json?
+  computedMetrics    Json?
+  rawAiOutput        Json?
+
+  pdfKey       String?
+  pdfUrl       String?
+  errorMessage String?
+  startedAt    DateTime?
+  completedAt  DateTime?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  user           User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  creatorProfile CreatorProfile  @relation(fields: [creatorProfileId], references: [id], onDelete: Cascade)
+  growthGoal     GrowthGoal?     @relation(fields: [growthGoalId], references: [id])
+
+  @@unique([idempotencyKey])
+  @@index([userId])
+  @@index([creatorProfileId])
+  @@index([status])
+}
+
+model StudioAsset {
+  id               String          @id @default(cuid())
+  creatorProfileId String
+  auditReportId    String?
+  assetType        StudioAssetType
+  input            Json
+  output           Json
+  createdAt        DateTime        @default(now())
+
+  creatorProfile CreatorProfile @relation(fields: [creatorProfileId], references: [id], onDelete: Cascade)
+
+  @@index([creatorProfileId])
+}
+
+model SocialConnection {
+  id                    String    @id @default(cuid())
+  creatorProfileId      String
+  platform              String
+  platformAccountId     String?
+  accessTokenEncrypted  String?
+  refreshTokenEncrypted String?
+  tokenExpiresAt        DateTime?
+  scopes                String[]  @default([])
+  status                String    @default("DISCONNECTED")
+  lastSyncedAt          DateTime?
+  rawProfile            Json?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+
+  creatorProfile CreatorProfile @relation(fields: [creatorProfileId], references: [id], onDelete: Cascade)
+
+  @@unique([platform, platformAccountId])
+  @@index([creatorProfileId])
+}
+
+model Payment {
+  id                      String        @id @default(cuid())
+  userId                  String
+  stripeCheckoutSessionId String?       @unique
+  stripePaymentIntentId   String?
+  stripeSubscriptionId    String?
+  productKey              String
+  amount                  Int
+  currency                String        @default("gbp")
+  status                  PaymentStatus @default(PENDING)
+  createdAt               DateTime      @default(now())
+  updatedAt               DateTime      @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model StripeWebhookEvent {
+  id              String    @id
+  type            String
+  processedAt     DateTime?
+  createdAt       DateTime  @default(now())
+  payload         Json
+  processingError String?
+
+  @@index([type])
+  @@index([processedAt])
+}
+
+model IdempotencyKey {
+  id           String    @id @default(cuid())
+  userId       String?
+  key          String    @unique
+  scope        String
+  requestHash  String?
+  responseBody Json?
+  statusCode   Int?
+  lockedUntil  DateTime?
+  createdAt    DateTime  @default(now())
+  expiresAt    DateTime
+
+  user User? @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([key])
+  @@index([expiresAt])
+}
+
+model UsageEvent {
+  id        String   @id @default(cuid())
+  userId    String
+  eventType String
+  quantity  Int      @default(1)
+  metadata  Json?
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, eventType, createdAt])
+}
+
+model FileObject {
+  id               String   @id @default(cuid())
+  userId           String
+  creatorProfileId String?
+  key              String   @unique
+  url              String
+  fileName         String
+  contentType      String
+  sizeBytes        Int
+  purpose          String
+  createdAt        DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([creatorProfileId])
+}
+
+model FeatureFlag {
+  key       String   @id
+  enabled   Boolean  @default(false)
+  updatedAt DateTime @updatedAt
+}
