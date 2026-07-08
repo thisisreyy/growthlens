@@ -229,7 +229,7 @@ export default async function AuditReportPage({ params }: { params: Promise<{ au
             <section id="timeline" className="scroll-mt-24">
               <Card>
                 <CardHeader>
-                  <CardTitle>Timeline projection — {projection.goal}</CardTitle>
+                  <CardTitle>Timeline projection - {projection.goal}</CardTitle>
                   <CardDescription>
                     {formatNumber(projection.currentValue)} → {formatNumber(projection.targetValue)} · confidence:{" "}
                     {projection.confidence}
@@ -249,7 +249,7 @@ export default async function AuditReportPage({ params }: { params: Promise<{ au
                       <div key={label} className="rounded-lg border border-hairline p-3">
                         <p className="text-xs font-medium text-ink-muted">{label}</p>
                         <p className="mt-1 text-lg font-bold">
-                          {s.estimatedMonths === null ? "—" : `${s.estimatedMonths} mo`}
+                          {s.estimatedMonths === null ? "-" : `${s.estimatedMonths} mo`}
                         </p>
                         <p className="text-xs text-ink-muted">~{formatNumber(s.monthlyGain)} / month</p>
                         <p className="mt-2 text-[11px] leading-relaxed text-ink-muted">{s.assumptions.join("; ")}</p>
@@ -324,7 +324,7 @@ export default async function AuditReportPage({ params }: { params: Promise<{ au
                     <span className="font-medium text-foreground">Shots:</span> {s.shotList.join(" · ")}
                   </p>
                   <p className="text-xs">
-                    <span className="font-medium text-foreground">Caption:</span> {s.caption} —{" "}
+                    <span className="font-medium text-foreground">Caption:</span> {s.caption} -{" "}
                     <span className="font-medium text-foreground">CTA:</span> {s.cta}
                   </p>
                 </CardContent>
@@ -418,7 +418,7 @@ function Header({
           /
         </p>
         <div className="mt-1 flex items-center gap-3">
-          <h1 className="text-2xl font-bold tracking-tight">Audit — @{audit.creatorProfile.handle}</h1>
+          <h1 className="text-2xl font-bold tracking-tight">Audit - @{audit.creatorProfile.handle}</h1>
           <AuditStatusBadge status={audit.status} />
         </div>
         <p className="mt-1 text-xs text-ink-muted">Created {formatDate(audit.createdAt)}</p>

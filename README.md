@@ -2,24 +2,24 @@
 
 AI Instagram growth strategist for creators.
 
-GrowthLens analyses a creator's imported Instagram performance data, diagnoses what is holding growth back, and produces a structured audit: health scores, bottlenecks, a realistic goal timeline (conservative / realistic / aggressive scenarios), a 14-day content plan, ready-to-use content examples and tool-agnostic AI studio prompts — exportable as a PDF.
+GrowthLens analyses a creator's imported Instagram performance data, diagnoses what is holding growth back, and produces a structured audit: health scores, bottlenecks, a realistic goal timeline (conservative / realistic / aggressive scenarios), a 14-day content plan, ready-to-use content examples and tool-agnostic AI studio prompts - exportable as a PDF.
 
 > GrowthLens provides analytics, estimates and content recommendations. It does not guarantee follower growth, revenue, brand deals, platform reach, or account performance.
 
 ## Features
 
 - **Email/password authentication** (Auth.js v5, OAuth-ready architecture) with USER/ADMIN roles
-- **Creator profiles** — handle, niche, audience, brand voice, bio, capacity, competitors, screenshot upload
-- **Manual data import** — metrics snapshots (followers, reach, engagement, cadence) and top/bottom post performance
-- **Growth goals** — six goal types with target values, dates, priority and preferred formats
-- **AI audits** — deterministic scoring + AI interpretation, run as background jobs with retry and email notification
-- **Timeline simulation** — current pace plus three scenario projections, never presented as a guarantee
-- **AI Studio** — hooks, scripts, shot lists, captions, carousels, story ideas, thumbnails, voiceovers, image/video prompts, editing instructions
-- **PDF export** — full report rendered server-side and stored in object storage behind signed URLs
-- **Stripe payments** — free scan, one-off audits, monthly subscription; verified + idempotent webhooks
-- **Production hygiene** — idempotency keys on all retryable mutations, rate limiting, Zod validation everywhere, ownership checks on every data access, structured logs with request IDs, Sentry, PostHog
-- **Admin dashboard** — users, profiles, audits, payments, failed jobs with retry, feature flag toggles
-- **Instagram API integration stub** — provider abstraction + encrypted token storage design behind `ENABLE_INSTAGRAM_OAUTH` (no unofficial scraping)
+- **Creator profiles** - handle, niche, audience, brand voice, bio, capacity, competitors, screenshot upload
+- **Manual data import** - metrics snapshots (followers, reach, engagement, cadence) and top/bottom post performance
+- **Growth goals** - six goal types with target values, dates, priority and preferred formats
+- **AI audits** - deterministic scoring + AI interpretation, run as background jobs with retry and email notification
+- **Timeline simulation** - current pace plus three scenario projections, never presented as a guarantee
+- **AI Studio** - hooks, scripts, shot lists, captions, carousels, story ideas, thumbnails, voiceovers, image/video prompts, editing instructions
+- **PDF export** - full report rendered server-side and stored in object storage behind signed URLs
+- **Stripe payments** - free scan, one-off audits, monthly subscription; verified + idempotent webhooks
+- **Production hygiene** - idempotency keys on all retryable mutations, rate limiting, Zod validation everywhere, ownership checks on every data access, structured logs with request IDs, Sentry, PostHog
+- **Admin dashboard** - users, profiles, audits, payments, failed jobs with retry, feature flag toggles
+- **Instagram API integration stub** - provider abstraction + encrypted token storage design behind `ENABLE_INSTAGRAM_OAUTH` (no unofficial scraping)
 
 ## Tech Stack
 
@@ -29,7 +29,7 @@ GrowthLens analyses a creator's imported Instagram performance data, diagnoses w
 | Database | PostgreSQL + Prisma ORM |
 | Auth | Auth.js v5 (credentials provider, JWT sessions) |
 | Background jobs | Inngest |
-| AI | Provider abstraction — Anthropic Claude (structured outputs), OpenAI, or deterministic mock |
+| AI | Provider abstraction - Anthropic Claude (structured outputs), OpenAI, or deterministic mock |
 | Payments | Stripe Checkout + Billing + Customer Portal |
 | Object storage | Cloudflare R2 / any S3-compatible (signed URLs) |
 | Rate limiting | Upstash Redis (in-memory fallback in dev) |
@@ -124,7 +124,7 @@ Target: **Vercel** (app) + **Neon/Supabase** (Postgres) + **Upstash** (Redis) + 
 
 1. Create the Postgres database and run `npm run db:migrate` against it
 2. Import the repo into Vercel; set all environment variables
-3. Connect the Inngest integration (or set `INNGEST_EVENT_KEY`/`INNGEST_SIGNING_KEY`) — the serve endpoint is `/api/inngest`
+3. Connect the Inngest integration (or set `INNGEST_EVENT_KEY`/`INNGEST_SIGNING_KEY`) - the serve endpoint is `/api/inngest`
 4. Add a Stripe webhook endpoint for `https://<domain>/api/webhooks/stripe` with events: `checkout.session.completed`, `checkout.session.expired`, `customer.subscription.updated`, `customer.subscription.deleted`, `charge.refunded`; copy the signing secret to `STRIPE_WEBHOOK_SECRET`
 5. Create the three Stripe prices and set `STRIPE_PRICE_FULL_AUDIT`, `STRIPE_PRICE_STRATEGY`, `STRIPE_PRICE_MONTHLY_PRO`
 
@@ -133,7 +133,7 @@ CI (GitHub Actions) runs install → prisma generate → lint → typecheck → 
 ## Security Notes
 
 - Every route re-checks the session server-side; middleware is only the first gate
-- Every data access is scoped by ownership (`userId` in the query — client-supplied user IDs are never trusted); missing rows return 404 to avoid ID probing
+- Every data access is scoped by ownership (`userId` in the query - client-supplied user IDs are never trusted); missing rows return 404 to avoid ID probing
 - Stripe webhook signatures are verified against the raw body; event IDs are recorded before processing and replays are no-ops
 - All retryable mutations require an `Idempotency-Key` header (same key + same payload replays the stored response; different payload → 409)
 - Uploads go directly to storage via short-lived signed URLs; type and size are allowlisted (PNG/JPG/PDF/CSV, ≤10 MB); downloads are signed too
@@ -169,8 +169,8 @@ Rate limits: audits 1/day free · 5/day paid; studio 5/day free · 50/day paid; 
 
 Inngest functions served at `/api/inngest`:
 
-- **`audit-generate`** — mark PROCESSING → re-check entitlement → load data + compute deterministic metrics → AI provider (schema-validated) → merge scores + projection → save → render/upload PDF → consume entitlement → COMPLETED → analytics + email. On failure: FAILED + error message + Sentry + email; entitlement is *not* consumed for failed audits; owner/admin can retry.
-- **`instagram-sync`** — stub behind `ENABLE_INSTAGRAM_OAUTH`, ready for the official Graph API integration.
+- **`audit-generate`** - mark PROCESSING → re-check entitlement → load data + compute deterministic metrics → AI provider (schema-validated) → merge scores + projection → save → render/upload PDF → consume entitlement → COMPLETED → analytics + email. On failure: FAILED + error message + Sentry + email; entitlement is *not* consumed for failed audits; owner/admin can retry.
+- **`instagram-sync`** - stub behind `ENABLE_INSTAGRAM_OAUTH`, ready for the official Graph API integration.
 
 Run locally with `npx inngest-cli@latest dev` alongside `npm run dev`.
 
@@ -184,7 +184,7 @@ Local testing: `stripe listen --forward-to localhost:3000/api/webhooks/stripe`.
 
 - Instagram API integration is behind a feature flag; manual import is the supported path in the MVP
 - Growth projections are estimates, not guarantees
-- Direct AI video generation (Sora/Seedance/etc.) is not included — the studio produces tool-agnostic prompts
+- Direct AI video generation (Sora/Seedance/etc.) is not included - the studio produces tool-agnostic prompts
 - Password reset is not implemented for the credentials provider yet
 - Privacy/terms pages are placeholders and need legal review before launch
 - The in-memory rate limiter fallback is per-instance; configure Upstash in production

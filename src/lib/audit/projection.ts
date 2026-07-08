@@ -1,5 +1,5 @@
 /**
- * Timeline projection (build brief §17). Deterministic — the AI supplies
+ * Timeline projection (build brief §17). Deterministic - the AI supplies
  * scenario assumptions text, but every number here is computed from data.
  * Projections never promise growth; the disclaimer travels with the output.
  */

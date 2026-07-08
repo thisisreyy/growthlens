@@ -141,7 +141,7 @@ describe("handleStripeWebhookEvent", () => {
     await handleStripeWebhookEvent(checkoutEvent("evt_2")); // new event ID, same session
 
     const user = state.users.get("user_1")!;
-    expect(user.auditCredits).toBe(1); // payment already PAID — skipped
+    expect(user.auditCredits).toBe(1); // payment already PAID - skipped
   });
 
   it("stores the processing error and rethrows so Stripe retries", async () => {

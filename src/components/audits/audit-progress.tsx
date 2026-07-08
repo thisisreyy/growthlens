@@ -22,7 +22,7 @@ export function AuditProgress({ auditId, status }: { auditId: string; status: st
           router.refresh();
         }
       } catch {
-        // transient network error — keep polling
+        // transient network error - keep polling
       }
     }, 3000);
     return () => clearInterval(timer);
@@ -37,7 +37,7 @@ export function AuditProgress({ auditId, status }: { auditId: string; status: st
         </p>
         <p className="max-w-md text-xs text-ink-muted">
           We&apos;re computing your metrics, running the AI diagnosis and building your content plan. This usually
-          takes under two minutes — you&apos;ll also get an email when it&apos;s ready.
+          takes under two minutes - you&apos;ll also get an email when it&apos;s ready.
         </p>
       </CardContent>
     </Card>

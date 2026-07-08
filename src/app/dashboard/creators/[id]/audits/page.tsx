@@ -66,7 +66,7 @@ export default async function AuditsPage({ params }: { params: Promise<{ id: str
                     <td className="py-2 pr-4">
                       <AuditStatusBadge status={a.status} />
                     </td>
-                    <td className="py-2 pr-4">{a.overallScore ?? "—"}</td>
+                    <td className="py-2 pr-4">{a.overallScore ?? "-"}</td>
                     <td className="py-2 text-right">
                       <Link href={`/dashboard/audits/${a.id}`} className="text-xs font-medium text-brand hover:underline">
                         View

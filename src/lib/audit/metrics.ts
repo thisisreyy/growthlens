@@ -1,7 +1,7 @@
 /**
  * Deterministic audit metrics (build brief §16). These are computed before
  * the AI is called; the AI interprets them but does not invent them.
- * All scores are integers 0–100; undefined means "not enough data".
+ * All scores are integers 0 to 100; undefined means "not enough data".
  */
 
 export type MetricsInput = {

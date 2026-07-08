@@ -32,7 +32,7 @@ export default async function GoalsPage({ params }: { params: Promise<{ id: stri
       {goals.length === 0 ? (
         <EmptyState
           title="No goals yet"
-          description="Set a goal — for example, reach 10,000 followers — so your audit can simulate a realistic timeline."
+          description="Set a goal - for example, reach 10,000 followers - so your audit can simulate a realistic timeline."
         />
       ) : (
         <Card>

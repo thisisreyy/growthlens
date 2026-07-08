@@ -101,7 +101,7 @@ export default async function DashboardPage() {
             <p className="mt-1 text-xs text-ink-muted">
               Monthly growth:{" "}
               <span className={monthlyGrowth != null && monthlyGrowth > 0 ? "text-[#006300] font-medium" : ""}>
-                {monthlyGrowth != null ? `${monthlyGrowth >= 0 ? "+" : ""}${formatNumber(monthlyGrowth)}` : "—"}
+                {monthlyGrowth != null ? `${monthlyGrowth >= 0 ? "+" : ""}${formatNumber(monthlyGrowth)}` : "-"}
               </span>
             </p>
           </CardContent>

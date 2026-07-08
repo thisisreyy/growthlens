@@ -14,7 +14,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "GrowthLens — AI Instagram growth strategist",
+    default: "GrowthLens - AI Instagram growth strategist",
     template: "%s · GrowthLens",
   },
   description:

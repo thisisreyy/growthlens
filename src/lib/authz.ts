@@ -4,7 +4,7 @@ import { ApiError } from "./errors";
 
 /**
  * Session and ownership guards. Every data access must go through an
- * ownership check — client-supplied user IDs are never trusted.
+ * ownership check - client-supplied user IDs are never trusted.
  */
 
 export type SessionUser = { id: string; email: string; role: "USER" | "ADMIN" };

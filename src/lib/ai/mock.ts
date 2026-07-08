@@ -8,7 +8,7 @@ import type {
 
 /**
  * Deterministic mock provider for local development and tests (AI_PROVIDER=mock).
- * Output is derived only from the supplied input — no network, no cost.
+ * Output is derived only from the supplied input - no network, no cost.
  */
 export class MockProvider implements AIProvider {
   readonly name = "mock";
@@ -35,7 +35,7 @@ export class MockProvider implements AIProvider {
         monetisationReadiness: 40,
       },
       executiveSummary: `[Mock audit] @${handle} shows workable fundamentals in the ${niche} niche. The clearest lever is consistency and stronger hooks on Reels.`,
-      diagnosis: `[Mock audit] Based on the supplied data, growth for @${handle} is constrained more by cadence and profile conversion than by content quality. This is placeholder analysis from the mock AI provider — configure AI_PROVIDER=anthropic or openai for real audits.`,
+      diagnosis: `[Mock audit] Based on the supplied data, growth for @${handle} is constrained more by cadence and profile conversion than by content quality. This is placeholder analysis from the mock AI provider - configure AI_PROVIDER=anthropic or openai for real audits.`,
       strengths: ["Clear niche focus", "Existing audience engagement to build on"],
       weaknesses: ["Inconsistent posting cadence", "Bio lacks a direct call to action"],
       bottlenecks: [
@@ -91,7 +91,7 @@ export class MockProvider implements AIProvider {
             script:
               "Open on the hook (0-2s). Deliver three rapid-fire points with cutaways (3-20s). Close with a question to drive comments (21-28s).",
             shotList: ["Talking head close-up", "B-roll of the process", "Text overlay punchline"],
-            caption: `The truth about ${niche} — save this for later.`,
+            caption: `The truth about ${niche} - save this for later.`,
             cta: "Follow for more honest takes.",
           },
         ],
@@ -122,7 +122,7 @@ export class MockProvider implements AIProvider {
   async generateStudioAsset(input: StudioAssetInput): Promise<StudioOutput> {
     const topic = input.topic;
     return {
-      title: `[Mock] ${input.assetType.replace(/_/g, " ").toLowerCase()} — ${topic}`,
+      title: `[Mock] ${input.assetType.replace(/_/g, " ").toLowerCase()} - ${topic}`,
       primary: `[Mock ${input.assetType}] A ready-to-use asset about "${topic}" in a ${input.tone ?? "brand-appropriate"} tone. Configure a real AI provider for production output.`,
       variations: [
         `Variation 1 for ${topic}`,

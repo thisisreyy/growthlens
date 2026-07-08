@@ -13,7 +13,7 @@ const base = {
   weeklyCapacity: 6,
 };
 
-describe("computeTimelineProjection — follower goals", () => {
+describe("computeTimelineProjection - follower goals", () => {
   it("orders scenarios: aggressive >= realistic >= conservative >= current", () => {
     const p = computeTimelineProjection(base);
     expect(p.aggressive.monthlyGain).toBeGreaterThanOrEqual(p.realistic.monthlyGain);
@@ -68,7 +68,7 @@ describe("computeTimelineProjection — follower goals", () => {
   });
 });
 
-describe("computeTimelineProjection — non-follower goals", () => {
+describe("computeTimelineProjection - non-follower goals", () => {
   it("expresses scenarios as gap closure horizons with low confidence", () => {
     const p = computeTimelineProjection({
       goalType: "ENGAGEMENT_RATE",

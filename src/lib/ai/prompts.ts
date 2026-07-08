@@ -22,7 +22,7 @@ export function buildAuditUserPrompt(input: AuditInput): string {
   sections.push(`## Creator profile\n${JSON.stringify(input.creatorProfile, null, 2)}`);
   sections.push(`## Supplied metrics\n${JSON.stringify(input.metrics, null, 2)}`);
   sections.push(
-    `## Deterministic computed metrics (authoritative — interpret, do not contradict)\n${JSON.stringify(input.computedMetrics, null, 2)}`,
+    `## Deterministic computed metrics (authoritative - interpret, do not contradict)\n${JSON.stringify(input.computedMetrics, null, 2)}`,
   );
   sections.push(
     input.topPosts.length
@@ -52,7 +52,7 @@ export const STUDIO_SYSTEM_PROMPT = `You are GrowthLens AI Studio, generating re
 
 Hard rules:
 - Match the creator's niche, target audience and brand voice exactly.
-- Output must be immediately usable: real hooks, real scripts, real captions — not descriptions of what to write.
+- Output must be immediately usable: real hooks, real scripts, real captions - not descriptions of what to write.
 - For IMAGE_PROMPT and VIDEO_PROMPT asset types, write tool-agnostic prompts that work across AI image/video tools (describe subject, framing, lighting, motion, mood; no tool-specific parameters).
 - Never guarantee performance outcomes.
 - Use British English.`;

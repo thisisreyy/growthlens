@@ -45,7 +45,7 @@ async function handleCheckoutCompleted(session: Stripe.Checkout.Session): Promis
     const payment = await tx.payment.findUnique({
       where: { stripeCheckoutSessionId: session.id },
     });
-    if (payment?.status === "PAID") return; // already granted — safe replay
+    if (payment?.status === "PAID") return; // already granted - safe replay
 
     if (payment) {
       await tx.payment.update({
@@ -62,7 +62,7 @@ async function handleCheckoutCompleted(session: Stripe.Checkout.Session): Promis
       });
     } else {
       // Webhook can arrive for sessions we didn't record (e.g. created via
-      // the Stripe dashboard) — record them rather than dropping money data.
+      // the Stripe dashboard) - record them rather than dropping money data.
       await tx.payment.create({
         data: {
           userId,

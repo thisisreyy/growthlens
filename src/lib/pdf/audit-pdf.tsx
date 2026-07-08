@@ -43,7 +43,7 @@ const DISCLAIMER =
   "GrowthLens provides analytics, estimates and content recommendations. It does not guarantee follower growth, revenue, brand deals, platform reach, or account performance.";
 
 function Footer() {
-  return <Text style={styles.footer} fixed render={({ pageNumber }) => `GrowthLens audit — page ${pageNumber}`} />;
+  return <Text style={styles.footer} fixed render={({ pageNumber }) => `GrowthLens audit - page ${pageNumber}`} />;
 }
 
 function Scenario({ label, s }: { label: string; s: TimelineProjection["currentPace"] }) {
@@ -51,7 +51,7 @@ function Scenario({ label, s }: { label: string; s: TimelineProjection["currentP
     <View style={styles.body}>
       <Text style={styles.h2}>{label}</Text>
       <Text>
-        {`~${s.monthlyGain.toLocaleString("en-GB")} per month — ${
+        {`~${s.monthlyGain.toLocaleString("en-GB")} per month - ${
           s.estimatedMonths === null ? "no estimate at this pace" : `estimated ${s.estimatedMonths} months`
         }`}
       </Text>
@@ -72,7 +72,7 @@ function AuditPdfDocument({ audit, profile, ai, projection, generatedAt }: Props
   ];
 
   return (
-    <Document title={`GrowthLens audit — @${profile.handle}`} author="GrowthLens">
+    <Document title={`GrowthLens audit - @${profile.handle}`} author="GrowthLens">
       <Page size="A4" style={styles.cover}>
         <Text style={styles.coverBrand}>GROWTHLENS</Text>
         <Text style={styles.coverTitle}>Instagram Growth Audit</Text>
@@ -98,7 +98,7 @@ function AuditPdfDocument({ audit, profile, ai, projection, generatedAt }: Props
         {scores.map(([label, value]) => (
           <View key={label} style={styles.scoreRow}>
             <Text>{label}</Text>
-            <Text style={styles.scoreValue}>{value ?? "—"} / 100</Text>
+            <Text style={styles.scoreValue}>{value ?? "-"} / 100</Text>
           </View>
         ))}
 
@@ -124,7 +124,7 @@ function AuditPdfDocument({ audit, profile, ai, projection, generatedAt }: Props
 
         {projection ? (
           <View>
-            <Text style={styles.h1}>Timeline projection — {projection.goal}</Text>
+            <Text style={styles.h1}>Timeline projection - {projection.goal}</Text>
             <Text style={styles.body}>
               {`Current ${projection.currentValue.toLocaleString("en-GB")} → target ${projection.targetValue.toLocaleString("en-GB")} (gap ${projection.gap.toLocaleString("en-GB")}). Confidence: ${projection.confidence}.`}
             </Text>
@@ -146,7 +146,7 @@ function AuditPdfDocument({ audit, profile, ai, projection, generatedAt }: Props
             <View style={styles.tableCellTask}>
               <Text>{d.task}</Text>
               <Text style={styles.small}>
-                Example: {d.example} — success: {d.successMetric}
+                Example: {d.example} - success: {d.successMetric}
               </Text>
             </View>
             <Text style={styles.tableCellFormat}>{d.format}</Text>
@@ -171,7 +171,7 @@ function AuditPdfDocument({ audit, profile, ai, projection, generatedAt }: Props
             <Text>{s.script}</Text>
             <Text style={styles.small}>Shots: {s.shotList.join(" · ")}</Text>
             <Text style={styles.small}>
-              Caption: {s.caption} — CTA: {s.cta}
+              Caption: {s.caption} - CTA: {s.cta}
             </Text>
           </View>
         ))}
@@ -222,7 +222,7 @@ function AuditPdfDocument({ audit, profile, ai, projection, generatedAt }: Props
         <Text style={styles.h1}>Disclaimer</Text>
         <Text style={styles.body}>{ai.disclaimer || DISCLAIMER}</Text>
         <Text style={styles.small}>
-          Generated {generatedAt.toISOString()} — report ID {audit.id}
+          Generated {generatedAt.toISOString()} - report ID {audit.id}
         </Text>
         <Footer />
       </Page>

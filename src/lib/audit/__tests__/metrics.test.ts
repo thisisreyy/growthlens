@@ -104,7 +104,7 @@ describe("computeReelsPerformanceScore", () => {
 describe("computeProfileConversionScore", () => {
   it("rewards a bio with a call to action", () => {
     const withCta = computeProfileConversionScore(
-      { bio: "Weekly student budgeting tips — follow for more, free guide at the link", niche: "STUDENT_LIFE", primaryGoal: "10k" },
+      { bio: "Weekly student budgeting tips - follow for more, free guide at the link", niche: "STUDENT_LIFE", primaryGoal: "10k" },
       {},
     );
     const withoutCta = computeProfileConversionScore(
@@ -116,7 +116,7 @@ describe("computeProfileConversionScore", () => {
 
   it("uses visit-to-follow conversion when data exists", () => {
     const score = computeProfileConversionScore(
-      { bio: "Budget tips — follow along", niche: "STUDENT_LIFE" },
+      { bio: "Budget tips - follow along", niche: "STUDENT_LIFE" },
       { followerCount: 2400, followerCount30dAgo: 2100, profileVisits30d: 2000 },
     );
     expect(score).toBeGreaterThan(50);
@@ -202,7 +202,7 @@ describe("computeAllMetrics", () => {
         reelsPerWeek: 2,
         profileVisits30d: 1900,
       },
-      { bio: "Uni life — follow for weekly tips", niche: "STUDENT_LIFE", primaryGoal: "10k followers" },
+      { bio: "Uni life - follow for weekly tips", niche: "STUDENT_LIFE", primaryGoal: "10k followers" },
     );
     expect(all.engagementRate).toBeGreaterThan(0);
     expect(all.monthlyFollowerGrowth).toBe(180);

@@ -4,7 +4,7 @@ import { env } from "../env";
  * Instagram Graph API provider abstraction (build brief §3.4).
  * The MVP ships with the integration disabled behind ENABLE_INSTAGRAM_OAUTH;
  * this interface is the seam where the real implementation plugs in.
- * No unofficial scraping — only the official Meta Graph API.
+ * No unofficial scraping - only the official Meta Graph API.
  */
 
 export type InstagramTokens = {

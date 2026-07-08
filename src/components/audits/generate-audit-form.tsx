@@ -54,7 +54,7 @@ export function GenerateAuditForm({
       <CardHeader>
         <CardTitle>Generate a new audit</CardTitle>
         <CardDescription>
-          Runs in the background — you&apos;ll get an email when it&apos;s ready.
+          Runs in the background - you&apos;ll get an email when it&apos;s ready.
           {!hasMetrics ? " Tip: add a metrics snapshot first for a much stronger report." : ""}
         </CardDescription>
       </CardHeader>

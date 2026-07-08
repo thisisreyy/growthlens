@@ -47,7 +47,7 @@ export async function sendAuditFailedEmail(opts: { to: string; creatorHandle: st
       subject: `Your GrowthLens audit for @${opts.creatorHandle} needs another try`,
       html: [
         `<p>Something went wrong while generating your audit for <strong>@${opts.creatorHandle}</strong>.</p>`,
-        `<p>Your usage was not charged. Please retry from your dashboard — if it keeps failing, reply to this email and we will take a look.</p>`,
+        `<p>Your usage was not charged. Please retry from your dashboard - if it keeps failing, reply to this email and we will take a look.</p>`,
       ].join("\n"),
     });
   } catch (e) {

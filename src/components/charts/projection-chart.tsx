@@ -15,7 +15,7 @@ import { formatNumber } from "@/lib/utils";
 
 /**
  * Follower growth projection. Current pace is a muted dashed reference;
- * the three scenarios take categorical slots 1–3. Legend is always shown
+ * the three scenarios take categorical slots 1 to 3. Legend is always shown
  * (4 series) and the tooltip carries exact values.
  */
 export function ProjectionChart({ projection }: { projection: TimelineProjection }) {

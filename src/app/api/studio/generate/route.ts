@@ -17,7 +17,7 @@ import { enforceRateLimit } from "@/lib/rate-limit";
 import { studioGenerateSchema } from "@/lib/validation";
 
 /**
- * AI Studio generation (build brief §9). Synchronous — studio assets are
+ * AI Studio generation (build brief §9). Synchronous - studio assets are
  * small. Rate limited, entitlement-gated and idempotent.
  */
 export const POST = withApi("/api/studio/generate", async (req, ctx) => {

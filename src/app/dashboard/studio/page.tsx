@@ -26,7 +26,7 @@ export default async function StudioPage({
         <h1 className="text-2xl font-bold tracking-tight">AI Studio</h1>
         <EmptyState
           title="No creator profiles yet"
-          description="AI Studio writes assets in your niche and brand voice — create a creator profile first."
+          description="AI Studio writes assets in your niche and brand voice - create a creator profile first."
           actionHref="/dashboard/creators/new"
           actionLabel="Create creator profile"
         />

@@ -123,7 +123,7 @@ export default async function AdminPage() {
                     </td>
                     <td className="py-2 pr-4 text-xs">{a.user.email}</td>
                     <td className="max-w-sm py-2 pr-4 text-xs text-ink-muted">
-                      {a.errorMessage?.slice(0, 160) ?? "—"}
+                      {a.errorMessage?.slice(0, 160) ?? "-"}
                     </td>
                     <td className="py-2 text-right">
                       <AdminRetryButton auditId={a.id} />

@@ -25,7 +25,7 @@ export default async function MetricsPage({ params }: { params: Promise<{ id: st
       <div>
         <h2 className="text-lg font-semibold">Add a metrics snapshot</h2>
         <p className="text-sm text-ink-muted">
-          Copy the numbers from your Instagram insights. Leave anything you don&apos;t have blank — audits will state
+          Copy the numbers from your Instagram insights. Leave anything you don&apos;t have blank - audits will state
           the limitation instead of guessing.
         </p>
       </div>
@@ -62,7 +62,7 @@ export default async function MetricsPage({ params }: { params: Promise<{ id: st
                     <td className="py-2 pr-4">{formatNumber(s.avgReelReach)}</td>
                     <td className="py-2 pr-4">{formatNumber(s.avgLikes)}</td>
                     <td className="py-2 pr-4">{formatNumber(s.avgSaves)}</td>
-                    <td className="py-2 pr-4">{s.postsPerWeek ?? "—"}</td>
+                    <td className="py-2 pr-4">{s.postsPerWeek ?? "-"}</td>
                   </tr>
                 ))}
               </tbody>

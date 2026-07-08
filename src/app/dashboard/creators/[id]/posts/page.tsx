@@ -26,7 +26,7 @@ export default async function PostsPage({ params }: { params: Promise<{ id: stri
       <div>
         <h2 className="text-lg font-semibold">Add post performance</h2>
         <p className="text-sm text-ink-muted">
-          Add your 5 best and 5 worst posts/Reels — pattern analysis in audits comes from these.
+          Add your 5 best and 5 worst posts/Reels - pattern analysis in audits comes from these.
         </p>
       </div>
       <PostForm profileId={id} />
@@ -58,7 +58,7 @@ export default async function PostsPage({ params }: { params: Promise<{ id: stri
               <tbody>
                 {posts.map((p) => (
                   <tr key={p.id} className="border-b border-hairline last:border-0">
-                    <td className="max-w-xs truncate py-2 pr-4">{p.hook ?? p.caption ?? "—"}</td>
+                    <td className="max-w-xs truncate py-2 pr-4">{p.hook ?? p.caption ?? "-"}</td>
                     <td className="py-2 pr-4 text-xs">{p.contentType}</td>
                     <td className="py-2 pr-4">{formatNumber(p.reach)}</td>
                     <td className="py-2 pr-4">{formatNumber(p.saves)}</td>
@@ -69,7 +69,7 @@ export default async function PostsPage({ params }: { params: Promise<{ id: stri
                       ) : p.isBottomPerformer ? (
                         <Badge variant="critical">Bottom</Badge>
                       ) : (
-                        <span className="text-xs text-ink-muted">—</span>
+                        <span className="text-xs text-ink-muted">-</span>
                       )}
                     </td>
                     <td className="py-2 text-right">

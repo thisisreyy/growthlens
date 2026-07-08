@@ -110,7 +110,7 @@ export const env = {
     return str("NEXT_PUBLIC_POSTHOG_HOST") ?? "https://eu.i.posthog.com";
   },
 
-  // Feature flags (env defaults; DB flags can override — see lib/flags.ts)
+  // Feature flags (env defaults; DB flags can override - see lib/flags.ts)
   get enableInstagramOauth() {
     return bool("ENABLE_INSTAGRAM_OAUTH", false);
   },

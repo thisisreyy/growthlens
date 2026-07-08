@@ -6,7 +6,7 @@ import { logger } from "./logger";
 
 /**
  * Rate limiting backed by Upstash Redis when configured, with an in-memory
- * fixed-window fallback for local development (per-instance only — configure
+ * fixed-window fallback for local development (per-instance only - configure
  * Upstash in production).
  */
 

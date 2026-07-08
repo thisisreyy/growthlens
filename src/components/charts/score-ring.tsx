@@ -46,7 +46,7 @@ export function ScoreRing({
           fontSize={size / 4}
           fontWeight={600}
         >
-          {score ?? "—"}
+          {score ?? "-"}
         </text>
       </svg>
       {label ? <span className="text-xs text-ink-muted">{label}</span> : null}

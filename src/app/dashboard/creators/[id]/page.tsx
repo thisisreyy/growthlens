@@ -30,19 +30,19 @@ export default async function CreatorOverviewPage({ params }: { params: Promise<
         </CardHeader>
         <CardContent className="space-y-2 text-sm">
           <p>
-            <span className="text-ink-muted">Audience:</span> {profile.targetAudience ?? "—"}
+            <span className="text-ink-muted">Audience:</span> {profile.targetAudience ?? "-"}
           </p>
           <p>
-            <span className="text-ink-muted">Brand voice:</span> {profile.brandVoice ?? "—"}
+            <span className="text-ink-muted">Brand voice:</span> {profile.brandVoice ?? "-"}
           </p>
           <p>
-            <span className="text-ink-muted">Monetisation:</span> {profile.monetisationStatus ?? "—"}
+            <span className="text-ink-muted">Monetisation:</span> {profile.monetisationStatus ?? "-"}
           </p>
           <p>
-            <span className="text-ink-muted">Main goal:</span> {profile.primaryGoal ?? "—"}
+            <span className="text-ink-muted">Main goal:</span> {profile.primaryGoal ?? "-"}
           </p>
           <p>
-            <span className="text-ink-muted">Bio:</span> {profile.bio ?? "—"}
+            <span className="text-ink-muted">Bio:</span> {profile.bio ?? "-"}
           </p>
         </CardContent>
       </Card>
@@ -62,7 +62,7 @@ export default async function CreatorOverviewPage({ params }: { params: Promise<
               <dt className="text-ink-muted">Avg Reel reach</dt>
               <dd>{formatNumber(snapshot.avgReelReach)}</dd>
               <dt className="text-ink-muted">Posts / week</dt>
-              <dd>{snapshot.postsPerWeek ?? "—"}</dd>
+              <dd>{snapshot.postsPerWeek ?? "-"}</dd>
               <dt className="text-ink-muted">Imported posts</dt>
               <dd>{profile._count.posts}</dd>
             </dl>
@@ -119,7 +119,7 @@ export default async function CreatorOverviewPage({ params }: { params: Promise<
               {profile.audits.map((a) => (
                 <li key={a.id} className="flex items-center justify-between gap-4">
                   <Link href={`/dashboard/audits/${a.id}`} className="hover:text-brand">
-                    {formatDate(a.createdAt)} · score {a.overallScore ?? "—"}
+                    {formatDate(a.createdAt)} · score {a.overallScore ?? "-"}
                   </Link>
                   <AuditStatusBadge status={a.status} />
                 </li>
