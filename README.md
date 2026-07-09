@@ -180,9 +180,23 @@ Handled events: `checkout.session.completed` (mark payment PAID, grant audit/stu
 
 Local testing: `stripe listen --forward-to localhost:3000/api/webhooks/stripe`.
 
+## Instagram Connection
+
+Users can connect their Instagram account (official Meta "Instagram API with Instagram Login", no scraping) and GrowthLens pulls profile stats, 28-day insights and recent media performance into metrics snapshots and post records automatically. Requires a professional (Business or Creator) Instagram account.
+
+Setup:
+
+1. Create an app at developers.facebook.com and add the **Instagram** product with **Instagram API with Instagram Login**
+2. In the product's Business Login settings, add the OAuth redirect URI: `https://<your-domain>/api/social/instagram/callback` (Meta requires HTTPS, so local testing needs a tunnel such as `ngrok` or a deployed environment)
+3. Copy the Instagram App ID and App Secret into `META_APP_ID` / `META_APP_SECRET`, set `META_REDIRECT_URI` to the URI from step 2, and set a 32-byte `ENCRYPTION_KEY` (`openssl rand -base64 32`) for token storage
+4. Set `ENABLE_INSTAGRAM_OAUTH="true"` (or toggle the flag from the admin dashboard)
+5. Add your Instagram account as a tester while the Meta app is in development mode; App Review (`instagram_business_basic`, `instagram_business_manage_insights`) is only needed to open the connection to the public
+
+Implementation notes: the OAuth `state` is HMAC-signed with a 15-minute TTL and bound to the initiating user and profile; long-lived tokens (60 days) are stored AES-256-GCM encrypted and rotated automatically when they are within 10 days of expiry; revoked tokens mark the connection `EXPIRED` and prompt a reconnect instead of retrying; insight metrics vary by account type, so unavailable metrics are skipped rather than failing the sync.
+
 ## Known Limitations
 
-- Instagram API integration is behind a feature flag; manual import is the supported path in the MVP
+- Instagram connection requires a Meta developer app + professional IG account; manual import remains the zero-setup path
 - Growth projections are estimates, not guarantees
 - Direct AI video generation (Sora/Seedance/etc.) is not included - the studio produces tool-agnostic prompts
 - Password reset is not implemented for the credentials provider yet

@@ -204,6 +204,12 @@ export const checkoutSchema = z.object({
   productKey: z.enum(["FULL_AUDIT", "STRATEGY", "MONTHLY_PRO"]),
 });
 
+// ---------- Social ----------
+
+export const instagramSyncSchema = z.object({
+  creatorProfileId: z.string().min(1),
+});
+
 export type CreateCreatorProfileInput = z.infer<typeof createCreatorProfileSchema>;
 export type CreateMetricsSnapshotInput = z.infer<typeof createMetricsSnapshotSchema>;
 export type CreateContentPerformanceInput = z.infer<typeof createContentPerformanceSchema>;

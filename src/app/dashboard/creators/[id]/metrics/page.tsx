@@ -1,27 +1,58 @@
 import { notFound } from "next/navigation";
 import { requireUser } from "@/lib/authz";
 import { db } from "@/lib/db";
+import { isFlagEnabled } from "@/lib/flags";
+import { isInstagramConfigured } from "@/lib/social/instagram";
 import { formatDate, formatNumber } from "@/lib/utils";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { EmptyState } from "@/components/ui/empty-state";
+import { InstagramConnectCard } from "@/components/creators/instagram-connect";
 import { MetricsForm } from "@/components/creators/metrics-form";
 
 export const metadata = { title: "Metrics" };
 
-export default async function MetricsPage({ params }: { params: Promise<{ id: string }> }) {
+export default async function MetricsPage({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ id: string }>;
+  searchParams: Promise<{ instagram?: string }>;
+}) {
   const { id } = await params;
+  const { instagram: banner } = await searchParams;
   const user = await requireUser();
   const profile = await db.creatorProfile.findFirst({ where: { id, userId: user.id } });
   if (!profile) notFound();
 
-  const snapshots = await db.metricsSnapshot.findMany({
-    where: { creatorProfileId: id },
-    orderBy: { recordedAt: "desc" },
-    take: 12,
-  });
+  const [snapshots, instagramEnabled, connection] = await Promise.all([
+    db.metricsSnapshot.findMany({
+      where: { creatorProfileId: id },
+      orderBy: { recordedAt: "desc" },
+      take: 12,
+    }),
+    isFlagEnabled("ENABLE_INSTAGRAM_OAUTH"),
+    db.socialConnection.findFirst({ where: { creatorProfileId: id, platform: "INSTAGRAM" } }),
+  ]);
 
   return (
     <div className="space-y-6">
+      {instagramEnabled ? (
+        <InstagramConnectCard
+          profileId={id}
+          banner={banner}
+          configured={isInstagramConfigured()}
+          connection={
+            connection
+              ? {
+                  status: connection.status,
+                  username: (connection.rawProfile as { username?: string } | null)?.username,
+                  lastSyncedAt: connection.lastSyncedAt?.toISOString(),
+                }
+              : null
+          }
+        />
+      ) : null}
+
       <div>
         <h2 className="text-lg font-semibold">Add a metrics snapshot</h2>
         <p className="text-sm text-ink-muted">
